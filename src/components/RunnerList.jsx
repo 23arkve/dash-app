@@ -68,7 +68,7 @@ export function RunnerList({
           <p className="text-sm">
             {isOrganizer
               ? 'Enter a bib number and name above to build your start list.'
-              : 'Walkers will appear here live as the organizer registers them.'}
+              : 'Walkers will appear here as the organizer registers them.'}
           </p>
         </div>
       </div>
@@ -135,17 +135,17 @@ export function RunnerList({
                     key={runner.id}
                     data-bib={runner.bib}
                     className={`min-h-[60px] flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 transition-colors ${isFinished
-                        ? 'bg-secondary/5'
-                        : isDnf
-                          ? 'bg-error/5'
-                          : 'bg-base-100'
+                      ? 'bg-secondary/5'
+                      : isDnf
+                        ? 'bg-error/5'
+                        : 'bg-base-100'
                       }`}
                   >
                     {!isIdle && (
                       <label
                         className={`w-12 h-12 -ml-1.5 flex items-center justify-center shrink-0 rounded-lg ${isStopped
-                            ? 'cursor-not-allowed opacity-60'
-                            : 'cursor-pointer'
+                          ? 'cursor-not-allowed opacity-60'
+                          : 'cursor-pointer'
                           }`}
                       >
                         <input
