@@ -224,12 +224,12 @@ export default function App() {
           <div
             role="status"
             className={`alert py-2.5 px-3.5 text-sm ${notice.variant === 'warning'
-                ? 'alert-warning'
-                : notice.variant === 'error'
-                  ? 'alert-error'
-                  : notice.variant === 'success'
-                    ? 'alert-success'
-                    : 'alert-info'
+              ? 'alert-warning'
+              : notice.variant === 'error'
+                ? 'alert-error'
+                : notice.variant === 'success'
+                  ? 'alert-success'
+                  : 'alert-info'
               }`}
           >
             <HugeiconsIcon
@@ -269,8 +269,8 @@ export default function App() {
             type="button"
             role="tab"
             className={`tab gap-2 font-semibold h-11 ${activeTab === 'runners'
-                ? 'tab-active bg-base-100 text-primary'
-                : ''
+              ? 'tab-active bg-base-100 text-primary'
+              : ''
               }`}
             onClick={() => setActiveTab('runners')}
           >
@@ -282,8 +282,8 @@ export default function App() {
             type="button"
             role="tab"
             className={`tab gap-2 font-semibold h-11 ${activeTab === 'results'
-                ? 'tab-active bg-base-100 text-primary'
-                : ''
+              ? 'tab-active bg-base-100 text-primary'
+              : ''
               }`}
             onClick={() => setActiveTab('results')}
           >
@@ -349,7 +349,7 @@ export default function App() {
         }
         message={
           confirmState?.type === 'stop'
-            ? "Stop the race? Walkers who haven't finished will be marked DNF."
+            ? "This will stop the race for everyone and can't be undone."
             : confirmState?.type === 'undo'
               ? `Mark #${confirmState.runner.bib} ${confirmState.runner.name} as still racing and clear their finish time?${confirmState.runner.recordedBy
                 ? ` (Recorded by ${confirmState.runner.recordedBy}${confirmState.runner.recordedAt
