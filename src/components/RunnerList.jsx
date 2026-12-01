@@ -3,6 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import {
   CloudLoadingIcon,
   Delete02Icon,
+  Edit02Icon,
   WorkoutRunIcon,
   Tick02Icon,
   Undo02Icon,
@@ -26,7 +27,8 @@ export function RunnerList({
   bibRange,
   onBibRangeChange,
   listTopRef,
-  onRemoveRunner,
+  onRequestDelete,
+  onRequestEditTime,
   onFinishRunner,
   onRequestUndo,
 }) {
@@ -226,15 +228,45 @@ export function RunnerList({
                           {when ? ` · ${when}` : ''}
                         </div>
                       )}
+                      {!isIdle && isOrganizer && (
+                        <div className="flex items-center gap-1 mt-1 -ml-1.5">
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-xs gap-1 text-base-content/65 hover:text-primary px-1.5"
+                            aria-label={`Edit time for bib ${runner.bib} ${runner.name}`}
+                            onClick={() => onRequestEditTime(runner)}
+                          >
+                            <HugeiconsIcon
+                              icon={Edit02Icon}
+                              size={13}
+                              strokeWidth={1.8}
+                            />
+                            Edit time
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-xs gap-1 text-base-content/60 hover:text-error px-1.5"
+                            aria-label={`Delete bib ${runner.bib} ${runner.name}`}
+                            onClick={() => onRequestDelete(runner)}
+                          >
+                            <HugeiconsIcon
+                              icon={Delete02Icon}
+                              size={13}
+                              strokeWidth={1.8}
+                            />
+                            Delete
+                          </button>
+                        </div>
+                      )}
                     </div>
 
                     {isIdle && isOrganizer && (
                       <button
                         type="button"
                         className="btn btn-ghost min-w-12 min-h-12 h-12 w-12 p-0 text-base-content/60 hover:text-error shrink-0"
-                        aria-label={`Remove ${runner.name}`}
-                        title="Remove walker"
-                        onClick={() => onRemoveRunner(runner.bib)}
+                        aria-label={`Delete ${runner.name}`}
+                        title="Delete walker"
+                        onClick={() => onRequestDelete(runner)}
                       >
                         <HugeiconsIcon
                           icon={Delete02Icon}

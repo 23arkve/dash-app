@@ -44,3 +44,41 @@ export function formatClockTime(epochMs) {
     return ''
   }
 }
+
+/**
+ * Parse a human-entered elapsed time string into milliseconds.
+ * Accepts MM:SS, MM:SS.s, MM:SS.ss, HH:MM:SS, HH:MM:SS.s, or HH:MM:SS.ss.
+ * Returns null if invalid.
+ */
+export function parseTimeToMs(input) {
+  const trimmed = String(input ?? '').trim()
+  if (!trimmed) return null
+
+  const parts = trimmed.split(':')
+  if (parts.length !== 2 && parts.length !== 3) return null
+
+  const secPart = parts[parts.length - 1]
+  const secMatch = /^(\d{1,2})(?:\.(\d{1,3}))?$/.exec(secPart)
+  if (!secMatch) return null
+
+  const seconds = Number(secMatch[1])
+  if (seconds >= 60) return null
+
+  const fracStr = (secMatch[2] || '').padEnd(3, '0')
+  const ms = Number(fracStr)
+
+  let hours = 0
+  let minutes
+
+  if (parts.length === 2) {
+    if (!/^\d+$/.test(parts[0])) return null
+    minutes = Number(parts[0])
+  } else {
+    if (!/^\d+$/.test(parts[0]) || !/^\d{1,2}$/.test(parts[1])) return null
+    hours = Number(parts[0])
+    minutes = Number(parts[1])
+    if (minutes >= 60) return null
+  }
+
+  return ((hours * 3600 + minutes * 60 + seconds) * 1000) + ms
+}

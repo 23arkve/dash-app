@@ -446,11 +446,70 @@ export function useRaceSync() {
   }
 
   function removeRunner(bib) {
-    if (!db || !session || !isOrganizer || startTime !== null) return
+    if (!db || !session || !isOrganizer) return
     const runnerRef = doc(db, 'races', session.code, 'runners', String(bib))
     deleteDoc(runnerRef).catch((err) => {
       showNotice(err?.message || `Failed to remove bib #${bib}.`, 'error')
     })
+  }
+
+  async function editRunnerTime(bib, elapsedMs) {
+    if (!db || !session || !isOrganizer) {
+      return { ok: false, error: 'Only the organizer can edit times.' }
+    }
+    if (startTime === null) {
+      return { ok: false, error: 'Start the race before editing times.' }
+    }
+    if (typeof elapsedMs !== 'number' || !Number.isFinite(elapsedMs) || elapsedMs < 0) {
+      return { ok: false, error: 'Enter a valid non-negative time.' }
+    }
+
+    const runnerRef = doc(db, 'races', session.code, 'runners', String(bib))
+    const newFinishedAt = startTime + Math.round(elapsedMs)
+    const existing = runners.find((r) => r.bib === Number(bib))
+    const payload = {
+      finishedAt: newFinishedAt,
+      recordedBy: session.recorderName || 'Organizer',
+      recordedAt: getServerNow(),
+    }
+
+    const needsClearFirst =
+      existing &&
+      existing.finishedAt !== null &&
+      existing.finishedAt !== newFinishedAt
+
+    if (!navigator.onLine) {
+      if (needsClearFirst) {
+        updateDoc(runnerRef, {
+          finishedAt: null,
+          recordedBy: null,
+          recordedAt: null,
+        }).catch(() => {})
+      }
+      updateDoc(runnerRef, payload).catch(() => {})
+      return { ok: true }
+    }
+
+    setInFlightWrites((n) => n + 1)
+    try {
+      // Clear first when changing an existing finishedAt so strict first-write-wins rules also allow edits
+      if (needsClearFirst) {
+        await updateDoc(runnerRef, {
+          finishedAt: null,
+          recordedBy: null,
+          recordedAt: null,
+        })
+      }
+      await updateDoc(runnerRef, payload)
+      return { ok: true }
+    } catch (err) {
+      return {
+        ok: false,
+        error: err?.message || `Failed to update time for bib #${bib}.`,
+      }
+    } finally {
+      setInFlightWrites((n) => Math.max(0, n - 1))
+    }
   }
 
   function startRace() {
@@ -657,6 +716,7 @@ export function useRaceSync() {
     leaveRace,
     addRunner,
     removeRunner,
+    editRunnerTime,
     startRace,
     stopRace,
     finishRunner,

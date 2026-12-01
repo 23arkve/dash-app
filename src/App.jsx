@@ -6,6 +6,7 @@ import {
   TrophyIcon,
 } from '@hugeicons/core-free-icons'
 import { ConfirmModal } from './components/ConfirmModal'
+import { EditTimeModal } from './components/EditTimeModal'
 import { PinModal } from './components/PinModal'
 import { RaceStartCard, StickyRaceHeader } from './components/RaceClock'
 import { RaceLobby } from './components/RaceLobby'
@@ -59,6 +60,7 @@ export default function App() {
     leaveRace,
     addRunner,
     removeRunner,
+    editRunnerTime,
     startRace,
     stopRace,
     finishRunner,
@@ -69,6 +71,7 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState('runners')
   const [confirmState, setConfirmState] = useState(null)
+  const [editTarget, setEditTarget] = useState(null)
   const [pinModalOpen, setPinModalOpen] = useState(false)
 
   const [runnersPage, setRunnersPage] = useState(1)
@@ -135,6 +138,8 @@ export default function App() {
       stopRace()
     } else if (confirmState.type === 'undo') {
       undoFinish(confirmState.runner.bib)
+    } else if (confirmState.type === 'delete') {
+      removeRunner(confirmState.runner.bib)
     } else if (confirmState.type === 'reset') {
       resetRace()
     } else if (confirmState.type === 'clear') {
@@ -313,7 +318,10 @@ export default function App() {
                 bibRange={bibRange}
                 onBibRangeChange={handleBibRangeChange}
                 listTopRef={runnersListRef}
-                onRemoveRunner={removeRunner}
+                onRequestDelete={(runner) =>
+                  setConfirmState({ type: 'delete', runner })
+                }
+                onRequestEditTime={(runner) => setEditTarget(runner)}
                 onFinishRunner={finishRunner}
                 onRequestUndo={(runner) =>
                   setConfirmState({ type: 'undo', runner })
@@ -324,11 +332,16 @@ export default function App() {
             <Results
               results={results}
               raceState={raceState}
+              isOrganizer={isOrganizer}
               page={resultsPage}
               onPageChange={handleResultsPageChange}
               searchQuery={resultsQuery}
               onSearchChange={handleResultsSearch}
               listTopRef={resultsListRef}
+              onRequestEditTime={(runner) => setEditTarget(runner)}
+              onRequestDelete={(runner) =>
+                setConfirmState({ type: 'delete', runner })
+              }
             />
           )}
         </main>
@@ -341,11 +354,13 @@ export default function App() {
             ? 'Stop race?'
             : confirmState?.type === 'undo'
               ? 'Undo finish?'
-              : confirmState?.type === 'reset'
-                ? 'Reset race?'
-                : confirmState?.type === 'leave'
-                  ? 'Leave race?'
-                  : 'Clear all data?'
+              : confirmState?.type === 'delete'
+                ? 'Delete walker?'
+                : confirmState?.type === 'reset'
+                  ? 'Reset race?'
+                  : confirmState?.type === 'leave'
+                    ? 'Leave race?'
+                    : 'Clear all data?'
         }
         message={
           confirmState?.type === 'stop'
@@ -358,30 +373,44 @@ export default function App() {
                 })`
                 : ''
               }`
-              : confirmState?.type === 'reset'
-                ? 'This will clear the race clock and all recorded finish times for everyone. Registered walkers will be kept.'
-                : confirmState?.type === 'leave'
-                  ? `Leave race ${session.code}? You can rejoin anytime using the race code.`
-                  : 'This will remove all registered walkers and clear the race clock for everyone. This cannot be undone.'
+              : confirmState?.type === 'delete'
+                ? `Remove #${confirmState.runner.bib} ${confirmState.runner.name} from this race? This cannot be undone.`
+                : confirmState?.type === 'reset'
+                  ? 'This will clear the race clock and all recorded finish times for everyone. Registered walkers will be kept.'
+                  : confirmState?.type === 'leave'
+                    ? `Leave race ${session.code}? You can rejoin anytime using the race code.`
+                    : 'This will remove all registered walkers and clear the race clock for everyone. This cannot be undone.'
         }
         confirmLabel={
           confirmState?.type === 'stop'
             ? 'Stop Race'
             : confirmState?.type === 'undo'
               ? 'Undo Finish'
-              : confirmState?.type === 'reset'
-                ? 'Reset Race'
-                : confirmState?.type === 'leave'
-                  ? 'Leave Race'
-                  : 'Clear All'
+              : confirmState?.type === 'delete'
+                ? 'Delete'
+                : confirmState?.type === 'reset'
+                  ? 'Reset Race'
+                  : confirmState?.type === 'leave'
+                    ? 'Leave Race'
+                    : 'Clear All'
         }
         confirmVariant={
-          confirmState?.type === 'stop' || confirmState?.type === 'clear'
+          confirmState?.type === 'stop' ||
+          confirmState?.type === 'clear' ||
+          confirmState?.type === 'delete'
             ? 'btn-error'
             : 'btn-primary'
         }
         onConfirm={handleConfirm}
         onCancel={() => setConfirmState(null)}
+      />
+
+      <EditTimeModal
+        key={editTarget ? `edit-${editTarget.bib}-${editTarget.finishedAt ?? 'none'}` : 'edit-closed'}
+        runner={editTarget}
+        startTime={startTime}
+        onSave={editRunnerTime}
+        onCancel={() => setEditTarget(null)}
       />
 
       <PinModal

@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   Copy01Icon,
+  Delete02Icon,
   Download01Icon,
+  Edit02Icon,
   Tick02Icon,
   TrophyIcon,
 } from '@hugeicons/core-free-icons'
@@ -22,11 +24,14 @@ function escapeCsv(value) {
 export function Results({
   results,
   raceState,
+  isOrganizer,
   page,
   onPageChange,
   searchQuery,
   onSearchChange,
   listTopRef,
+  onRequestEditTime,
+  onRequestDelete,
 }) {
   const [copied, setCopied] = useState(false)
   const { all } = results
@@ -258,19 +263,53 @@ export function Results({
                           )}
                         </td>
                         <td className="text-right whitespace-nowrap">
-                          {isFinished ? (
-                            <span className="font-bold tabular-nums text-secondary">
-                              {formatTime(runner.elapsed, 2)}
-                            </span>
-                          ) : isDnf ? (
-                            <span className="badge badge-error badge-sm font-medium">
-                              DNF
-                            </span>
-                          ) : (
-                            <span className="badge badge-warning badge-sm font-medium">
-                              {raceState === 'running' ? 'Racing' : 'Waiting'}
-                            </span>
-                          )}
+                          <div className="inline-flex items-center justify-end gap-1">
+                            {isFinished ? (
+                              <span className="font-bold tabular-nums text-secondary">
+                                {formatTime(runner.elapsed, 2)}
+                              </span>
+                            ) : isDnf ? (
+                              <span className="badge badge-error badge-sm font-medium">
+                                DNF
+                              </span>
+                            ) : (
+                              <span className="badge badge-warning badge-sm font-medium">
+                                {raceState === 'running' ? 'Racing' : 'Waiting'}
+                              </span>
+                            )}
+
+                            {isOrganizer && raceState !== 'idle' && (
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-xs btn-square text-base-content/60 hover:text-primary"
+                                aria-label={`Edit time for bib ${runner.bib} ${runner.name}`}
+                                title="Edit time"
+                                onClick={() => onRequestEditTime(runner)}
+                              >
+                                <HugeiconsIcon
+                                  icon={Edit02Icon}
+                                  size={14}
+                                  strokeWidth={1.8}
+                                />
+                              </button>
+                            )}
+
+                            {isOrganizer && (
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-xs btn-square text-base-content/55 hover:text-error"
+                                aria-label={`Delete bib ${runner.bib} ${runner.name}`}
+                                title="Delete walker"
+                                onClick={() => onRequestDelete(runner)}
+                              >
+                                <HugeiconsIcon
+                                  icon={Delete02Icon}
+                                  size={14}
+                                  strokeWidth={1.8}
+                                />
+                              </button>
+                            )}
+                          </div>
                         </td>
                       </tr>
                     )
