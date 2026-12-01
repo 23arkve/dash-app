@@ -43,7 +43,7 @@ export default function App() {
     startTime,
     stopTime,
     raceState,
-    isStarted,
+    isStopped,
     isOrganizer,
     isOnline,
     isSyncing,
@@ -299,7 +299,7 @@ export default function App() {
           {activeTab === 'runners' ? (
             <>
               {isOrganizer && (
-                <RunnerForm isLocked={isStarted} onAddRunner={addRunner} />
+                <RunnerForm isLocked={isStopped} onAddRunner={addRunner} />
               )}
               <RunnerList
                 runners={runners}

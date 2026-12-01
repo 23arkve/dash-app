@@ -403,8 +403,8 @@ export function useRaceSync() {
     if (!db || !session || !isOrganizer) {
       return { ok: false, error: 'Only the organizer can register walkers.' }
     }
-    if (startTime !== null) {
-      return { ok: false, error: 'Registration is locked once the race starts.' }
+    if (stopTime !== null) {
+      return { ok: false, error: 'Registration is locked once the race is stopped.' }
     }
 
     const trimmedBib = String(rawBib).trim()
