@@ -25,8 +25,3 @@ To lint and build for production:
 npm run lint
 npm run build
 ```
-
-## Font Setup
-
-- **Display font (`Craze`)**: Loaded from `public/Craze.otf` for the app title, live race clock, bib numbers, and rank numbers.
-- **Body font (`Cera Round Pro`)**: Loaded from `public/Cera_Round_Regular.woff2` with `font-display: swap`, falling back to **Nunito** (Google Fonts), `Quicksand`, and system sans-serif.
