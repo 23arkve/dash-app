@@ -13,7 +13,6 @@ import {
   UserIcon,
   WifiConnected01Icon,
   WifiOff01Icon,
-  WorkoutRunIcon,
 } from '@hugeicons/core-free-icons'
 import { formatTime } from '../utils/formatTime'
 
@@ -72,14 +71,6 @@ export function StickyRaceHeader({
       <div className="mx-auto max-w-xl px-3.5 sm:px-4 py-2.5 flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            {/* <div className="w-8 h-8 rounded-xl bg-white/15 border border-white/20 text-accent flex items-center justify-center shrink-0">
-              <HugeiconsIcon
-                icon={WorkoutRunIcon}
-                size={20}
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-            </div> */}
             <h1 className="font-display text-2xl tracking-wider text-secondary-content leading-none shrink-0">
               Dash
             </h1>
