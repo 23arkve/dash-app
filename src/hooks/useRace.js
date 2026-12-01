@@ -5,6 +5,7 @@ const STORAGE_KEY = 'dash:state'
 const EMPTY_STATE = {
   runners: [],
   startTime: null,
+  stopTime: null,
 }
 
 function loadState() {
@@ -38,7 +39,14 @@ function loadState() {
         ? parsed.startTime
         : null
 
-    return { runners, startTime }
+    const stopTime =
+      startTime !== null &&
+      typeof parsed.stopTime === 'number' &&
+      Number.isFinite(parsed.stopTime)
+        ? parsed.stopTime
+        : null
+
+    return { runners, startTime, stopTime }
   } catch {
     return EMPTY_STATE
   }
@@ -55,7 +63,17 @@ export function useRace() {
     }
   }, [state])
 
-  const isStarted = state.startTime !== null
+  // Derive raceState strictly from startTime and stopTime: idle -> running -> stopped
+  const raceState =
+    state.startTime === null
+      ? 'idle'
+      : state.stopTime === null
+        ? 'running'
+        : 'stopped'
+
+  const isStarted = raceState !== 'idle'
+  const isRunning = raceState === 'running'
+  const isStopped = raceState === 'stopped'
 
   const sortedRunners = useMemo(
     () => [...state.runners].sort((a, b) => a.bib - b.bib),
@@ -64,18 +82,25 @@ export function useRace() {
 
   const results = useMemo(() => {
     const finished = []
-    const racing = []
+    const unfinished = []
 
     for (const runner of sortedRunners) {
       if (state.startTime !== null && runner.finishedAt !== null) {
         finished.push({
           ...runner,
           elapsed: Math.max(0, runner.finishedAt - state.startTime),
+          status: 'finished',
         })
       } else {
-        racing.push({
+        unfinished.push({
           ...runner,
           elapsed: null,
+          status:
+            raceState === 'stopped'
+              ? 'dnf'
+              : raceState === 'running'
+                ? 'racing'
+                : 'idle',
         })
       }
     }
@@ -87,17 +112,17 @@ export function useRace() {
       rank: index + 1,
     }))
 
-    const unranked = racing.map((runner) => ({
+    const unranked = unfinished.map((runner) => ({
       ...runner,
       rank: null,
     }))
 
     return {
       finished: ranked,
-      racing: unranked,
+      unfinished: unranked,
       all: [...ranked, ...unranked],
     }
-  }, [sortedRunners, state.startTime])
+  }, [sortedRunners, state.startTime, raceState])
 
   function addRunner(rawBib, rawName) {
     if (state.startTime !== null) {
@@ -159,6 +184,17 @@ export function useRace() {
       return {
         ...prev,
         startTime: Date.now(),
+        stopTime: null,
+      }
+    })
+  }
+
+  function stopRace() {
+    setState((prev) => {
+      if (prev.startTime === null || prev.stopTime !== null) return prev
+      return {
+        ...prev,
+        stopTime: Date.now(),
       }
     })
   }
@@ -166,7 +202,7 @@ export function useRace() {
   function finishRunner(id) {
     const now = Date.now()
     setState((prev) => {
-      if (prev.startTime === null) return prev
+      if (prev.startTime === null || prev.stopTime !== null) return prev
       return {
         ...prev,
         runners: prev.runners.map((r) =>
@@ -177,17 +213,21 @@ export function useRace() {
   }
 
   function undoFinish(id) {
-    setState((prev) => ({
-      ...prev,
-      runners: prev.runners.map((r) =>
-        r.id === id ? { ...r, finishedAt: null } : r,
-      ),
-    }))
+    setState((prev) => {
+      if (prev.startTime === null || prev.stopTime !== null) return prev
+      return {
+        ...prev,
+        runners: prev.runners.map((r) =>
+          r.id === id ? { ...r, finishedAt: null } : r,
+        ),
+      }
+    })
   }
 
   function resetRace() {
     setState((prev) => ({
       startTime: null,
+      stopTime: null,
       runners: prev.runners.map((r) => ({ ...r, finishedAt: null })),
     }))
   }
@@ -199,13 +239,19 @@ export function useRace() {
   return {
     runners: sortedRunners,
     startTime: state.startTime,
+    stopTime: state.stopTime,
+    raceState,
     isStarted,
+    isRunning,
+    isStopped,
     results,
     finishedCount: results.finished.length,
-    racingCount: results.racing.length,
+    racingCount: isRunning ? results.unfinished.length : 0,
+    dnfCount: isStopped ? results.unfinished.length : 0,
     addRunner,
     removeRunner,
     startRace,
+    stopRace,
     finishRunner,
     undoFinish,
     resetRace,
