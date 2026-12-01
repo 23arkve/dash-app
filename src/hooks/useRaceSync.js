@@ -453,30 +453,47 @@ export function useRaceSync() {
     })
   }
 
-  async function editRunnerTime(bib, elapsedMs) {
+  async function editRunner(bib, { name, elapsedMs }) {
     if (!db || !session || !isOrganizer) {
-      return { ok: false, error: 'Only the organizer can edit times.' }
+      return { ok: false, error: 'Only the organizer can edit walkers.' }
     }
-    if (startTime === null) {
-      return { ok: false, error: 'Start the race before editing times.' }
+
+    const trimmedName = String(name ?? '').trim()
+    if (!trimmedName) {
+      return { ok: false, error: 'Walker name is required.' }
     }
-    if (typeof elapsedMs !== 'number' || !Number.isFinite(elapsedMs) || elapsedMs < 0) {
-      return { ok: false, error: 'Enter a valid non-negative time.' }
+
+    const hasTimeChange = elapsedMs !== undefined
+    if (hasTimeChange) {
+      if (startTime === null) {
+        return { ok: false, error: 'Start the race before editing times.' }
+      }
+      if (
+        typeof elapsedMs !== 'number' ||
+        !Number.isFinite(elapsedMs) ||
+        elapsedMs < 0
+      ) {
+        return { ok: false, error: 'Enter a valid non-negative time.' }
+      }
     }
 
     const runnerRef = doc(db, 'races', session.code, 'runners', String(bib))
-    const newFinishedAt = startTime + Math.round(elapsedMs)
     const existing = runners.find((r) => r.bib === Number(bib))
-    const payload = {
-      finishedAt: newFinishedAt,
-      recordedBy: session.recorderName || 'Organizer',
-      recordedAt: getServerNow(),
-    }
 
-    const needsClearFirst =
-      existing &&
-      existing.finishedAt !== null &&
-      existing.finishedAt !== newFinishedAt
+    const payload = { name: trimmedName }
+    let needsClearFirst = false
+
+    if (hasTimeChange) {
+      const newFinishedAt = startTime + Math.round(elapsedMs)
+      payload.finishedAt = newFinishedAt
+      payload.recordedBy = session.recorderName || 'Organizer'
+      payload.recordedAt = getServerNow()
+      needsClearFirst = Boolean(
+        existing &&
+          existing.finishedAt !== null &&
+          existing.finishedAt !== newFinishedAt,
+      )
+    }
 
     if (!navigator.onLine) {
       if (needsClearFirst) {
@@ -505,7 +522,7 @@ export function useRaceSync() {
     } catch (err) {
       return {
         ok: false,
-        error: err?.message || `Failed to update time for bib #${bib}.`,
+        error: err?.message || `Failed to update bib #${bib}.`,
       }
     } finally {
       setInFlightWrites((n) => Math.max(0, n - 1))
@@ -716,7 +733,7 @@ export function useRaceSync() {
     leaveRace,
     addRunner,
     removeRunner,
-    editRunnerTime,
+    editRunner,
     startRace,
     stopRace,
     finishRunner,

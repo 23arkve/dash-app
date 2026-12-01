@@ -278,12 +278,12 @@ export function Results({
                               </span>
                             )}
 
-                            {isOrganizer && raceState !== 'idle' && (
+                            {isOrganizer && (
                               <button
                                 type="button"
                                 className="btn btn-ghost btn-xs btn-square text-base-content/60 hover:text-primary"
-                                aria-label={`Edit time for bib ${runner.bib} ${runner.name}`}
-                                title="Edit time"
+                                aria-label={`Edit bib ${runner.bib} ${runner.name}`}
+                                title="Edit walker"
                                 onClick={() => onRequestEditTime(runner)}
                               >
                                 <HugeiconsIcon

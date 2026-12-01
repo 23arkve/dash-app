@@ -228,12 +228,12 @@ export function RunnerList({
                           {when ? ` · ${when}` : ''}
                         </div>
                       )}
-                      {!isIdle && isOrganizer && (
+                      {isOrganizer && (
                         <div className="flex items-center gap-1 mt-1 -ml-1.5">
                           <button
                             type="button"
                             className="btn btn-ghost btn-xs gap-1 text-base-content/65 hover:text-primary px-1.5"
-                            aria-label={`Edit time for bib ${runner.bib} ${runner.name}`}
+                            aria-label={`Edit bib ${runner.bib} ${runner.name}`}
                             onClick={() => onRequestEditTime(runner)}
                           >
                             <HugeiconsIcon
@@ -241,21 +241,23 @@ export function RunnerList({
                               size={13}
                               strokeWidth={1.8}
                             />
-                            Edit time
+                            Edit
                           </button>
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-xs gap-1 text-base-content/60 hover:text-error px-1.5"
-                            aria-label={`Delete bib ${runner.bib} ${runner.name}`}
-                            onClick={() => onRequestDelete(runner)}
-                          >
-                            <HugeiconsIcon
-                              icon={Delete02Icon}
-                              size={13}
-                              strokeWidth={1.8}
-                            />
-                            Delete
-                          </button>
+                          {!isIdle && (
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-xs gap-1 text-base-content/60 hover:text-error px-1.5"
+                              aria-label={`Delete bib ${runner.bib} ${runner.name}`}
+                              onClick={() => onRequestDelete(runner)}
+                            >
+                              <HugeiconsIcon
+                                icon={Delete02Icon}
+                                size={13}
+                                strokeWidth={1.8}
+                              />
+                              Delete
+                            </button>
+                          )}
                         </div>
                       )}
                     </div>

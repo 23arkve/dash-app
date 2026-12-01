@@ -60,7 +60,7 @@ export default function App() {
     leaveRace,
     addRunner,
     removeRunner,
-    editRunnerTime,
+    editRunner,
     startRace,
     stopRace,
     finishRunner,
@@ -406,10 +406,10 @@ export default function App() {
       />
 
       <EditTimeModal
-        key={editTarget ? `edit-${editTarget.bib}-${editTarget.finishedAt ?? 'none'}` : 'edit-closed'}
+        key={editTarget ? `edit-${editTarget.bib}-${editTarget.name}-${editTarget.finishedAt ?? 'none'}` : 'edit-closed'}
         runner={editTarget}
         startTime={startTime}
-        onSave={editRunnerTime}
+        onSave={editRunner}
         onCancel={() => setEditTarget(null)}
       />
 

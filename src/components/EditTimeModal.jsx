@@ -6,15 +6,17 @@ import { formatTime, parseTimeToMs } from '../utils/formatTime'
 export function EditTimeModal({ runner, startTime, onSave, onCancel }) {
   const dialogRef = useRef(null)
   const open = Boolean(runner)
+  const canEditTime = startTime !== null
 
   const initialElapsed =
     runner && startTime !== null && runner.finishedAt !== null
       ? Math.max(0, runner.finishedAt - startTime)
       : null
+  const initialTimeText =
+    initialElapsed !== null ? formatTime(initialElapsed, 2) : ''
 
-  const [value, setValue] = useState(() =>
-    initialElapsed !== null ? formatTime(initialElapsed, 2) : '',
-  )
+  const [name, setName] = useState(() => runner?.name ?? '')
+  const [timeValue, setTimeValue] = useState(() => initialTimeText)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -31,16 +33,39 @@ export function EditTimeModal({ runner, startTime, onSave, onCancel }) {
   async function handleSubmit(e) {
     e.preventDefault()
     if (!runner) return
-    const ms = parseTimeToMs(value)
-    if (ms === null) {
-      setError('Use MM:SS.ss or HH:MM:SS.ss (e.g. 42:15.30 or 1:05:10.00).')
+
+    const trimmedName = name.trim()
+    if (!trimmedName) {
+      setError('Walker name is required.')
       return
     }
+
+    let elapsedMs
+    const trimmedTime = timeValue.trim()
+    const timeChanged = canEditTime && trimmedTime !== initialTimeText
+
+    if (timeChanged) {
+      if (!trimmedTime && initialElapsed !== null) {
+        setError('Enter a valid time, or use Undo to clear a finish.')
+        return
+      }
+      if (trimmedTime) {
+        const parsed = parseTimeToMs(trimmedTime)
+        if (parsed === null) {
+          setError(
+            'Use MM:SS.ss or HH:MM:SS.ss (e.g. 42:15.30 or 1:05:10.00).',
+          )
+          return
+        }
+        elapsedMs = parsed
+      }
+    }
+
     setSaving(true)
-    const res = await onSave(runner.bib, ms)
+    const res = await onSave(runner.bib, { name: trimmedName, elapsedMs })
     setSaving(false)
     if (!res?.ok) {
-      setError(res?.error || 'Could not save time.')
+      setError(res?.error || 'Could not save changes.')
       return
     }
     onCancel()
@@ -64,37 +89,51 @@ export function EditTimeModal({ runner, startTime, onSave, onCancel }) {
             className="text-primary"
           />
           <h3 className="text-lg font-bold">
-            Edit Time {runner ? `— #${runner.bib}` : ''}
+            Edit Walker {runner ? `— #${runner.bib}` : ''}
           </h3>
         </div>
 
-        {runner && (
-          <p className="text-sm text-base-content/75">
-            Set elapsed finish time for{' '}
-            <span className="font-semibold text-base-content">
-              {runner.name}
-            </span>
-            .
-          </p>
-        )}
-
         <label className="w-full flex flex-col gap-1">
           <span className="text-xs font-semibold text-base-content/75">
-            Elapsed time (MM:SS.ss or HH:MM:SS.ss)
+            Name
           </span>
           <input
             type="text"
-            inputMode="text"
+            autoCapitalize="words"
             autoComplete="off"
-            placeholder="e.g. 45:12.34 or 1:02:15.00"
-            className="input input-bordered w-full h-12 text-base tabular-nums"
-            value={value}
+            placeholder="Walker name"
+            className="input input-bordered w-full h-12 text-base"
+            value={name}
             onChange={(e) => {
-              setValue(e.target.value)
+              setName(e.target.value)
               if (error) setError('')
             }}
           />
         </label>
+
+        {canEditTime && (
+          <label className="w-full flex flex-col gap-1">
+            <span className="text-xs font-semibold text-base-content/75">
+              Elapsed time (MM:SS.ss or HH:MM:SS.ss)
+            </span>
+            <input
+              type="text"
+              inputMode="text"
+              autoComplete="off"
+              placeholder={
+                initialElapsed === null
+                  ? 'Leave blank if unfinished, or e.g. 45:12.34'
+                  : 'e.g. 45:12.34 or 1:02:15.00'
+              }
+              className="input input-bordered w-full h-12 text-base tabular-nums"
+              value={timeValue}
+              onChange={(e) => {
+                setTimeValue(e.target.value)
+                if (error) setError('')
+              }}
+            />
+          </label>
+        )}
 
         {error && (
           <div role="alert" className="alert alert-error py-2 text-sm">
@@ -122,7 +161,7 @@ export function EditTimeModal({ runner, startTime, onSave, onCancel }) {
             className="btn btn-primary"
             disabled={saving}
           >
-            {saving ? 'Saving...' : 'Save Time'}
+            {saving ? 'Saving...' : 'Save Changes'}
           </button>
         </div>
       </form>
