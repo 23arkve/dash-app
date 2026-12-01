@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Lightweight server-time offset probe documents
+    match /_clockSync/{clientId} {
+      allow read, write: if true;
+    }
+
+    // Shared races
+    match /races/{code} {
+      allow read, create, update: if true;
+      allow delete: if false;
+
+      // Individual runner documents: races/{code}/runners/{bib}
+      match /runners/{bib} {
+        allow read, create, delete: if true;
+
+        // First-write-wins for finish timestamps:
+        // - Allow setting finishedAt when it was previously null
+        // - Allow clearing finishedAt back to null (undo / reset)
+        // - Disallow silently overwriting an already-recorded finishedAt with another timestamp
+        allow update: if
+          resource.data.finishedAt == null ||
+          request.resource.data.finishedAt == null ||
+          request.resource.data.finishedAt == resource.data.finishedAt;
+      }
+    }
+  }
+}

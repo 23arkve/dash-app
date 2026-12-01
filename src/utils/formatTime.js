@@ -27,3 +27,20 @@ export function formatTime(ms, decimals = 1) {
 
   return `${mm}:${ss}.${ff}`
 }
+
+/**
+ * Format a wall-clock epoch timestamp into a short local time string (e.g. 22:18:04).
+ */
+export function formatClockTime(epochMs) {
+  if (typeof epochMs !== 'number' || !Number.isFinite(epochMs)) return ''
+  try {
+    return new Date(epochMs).toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    })
+  } catch {
+    return ''
+  }
+}

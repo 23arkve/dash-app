@@ -1,12 +1,14 @@
 import { useMemo } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
+  CloudLoadingIcon,
   Delete02Icon,
   Flag02Icon,
   Tick02Icon,
   Undo02Icon,
 } from '@hugeicons/core-free-icons'
-import { formatTime } from '../utils/formatTime'
+import { formatClockTime, formatTime } from '../utils/formatTime'
+import { BibRangeFilter } from './BibRangeFilter'
 import { Pagination } from './Pagination'
 import { SearchBox } from './SearchBox'
 
@@ -16,10 +18,13 @@ export function RunnerList({
   runners,
   startTime,
   raceState,
+  isOrganizer,
   page,
   onPageChange,
   searchQuery,
   onSearchChange,
+  bibRange,
+  onBibRangeChange,
   listTopRef,
   onRemoveRunner,
   onFinishRunner,
@@ -29,14 +34,28 @@ export function RunnerList({
   const isRunning = raceState === 'running'
   const isStopped = raceState === 'stopped'
 
+  const trimmedQuery = searchQuery.trim().toLowerCase()
+  const hasRange = bibRange.from !== '' || bibRange.to !== ''
+
   const filtered = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
-    if (!q) return runners
-    return runners.filter(
-      (r) =>
-        String(r.bib).includes(q) || r.name.toLowerCase().includes(q),
-    )
-  }, [runners, searchQuery])
+    // Search always searches ALL bibs, even if "My bib range" is set
+    if (trimmedQuery) {
+      return runners.filter(
+        (r) =>
+          String(r.bib).includes(trimmedQuery) ||
+          r.name.toLowerCase().includes(trimmedQuery),
+      )
+    }
+
+    if (!hasRange) return runners
+
+    const minBib = bibRange.from !== '' ? Number(bibRange.from) : -Infinity
+    const maxBib = bibRange.to !== '' ? Number(bibRange.to) : Infinity
+    const lo = Math.min(minBib, maxBib)
+    const hi = Math.max(minBib, maxBib)
+
+    return runners.filter((r) => r.bib >= lo && r.bib <= hi)
+  }, [runners, trimmedQuery, hasRange, bibRange.from, bibRange.to])
 
   if (runners.length === 0) {
     return (
@@ -44,10 +63,12 @@ export function RunnerList({
         <div className="card-body items-center text-center py-10 text-base-content/60">
           <HugeiconsIcon icon={Flag02Icon} size={28} strokeWidth={1.6} />
           <p className="font-medium text-base-content/80">
-            No walkers registered yet
+            No runners registered yet
           </p>
           <p className="text-sm">
-            Enter a bib number and name above to build your start list.
+            {isOrganizer
+              ? 'Enter a bib number and name above to build your start list.'
+              : 'Runners will appear here live as the organizer registers them.'}
           </p>
         </div>
       </div>
@@ -62,17 +83,31 @@ export function RunnerList({
 
   return (
     <div ref={listTopRef} className="flex flex-col gap-3 scroll-mt-36">
+      <BibRangeFilter
+        bibRange={bibRange}
+        onChange={onBibRangeChange}
+        isSearchActive={Boolean(trimmedQuery)}
+      />
+
       <SearchBox
         value={searchQuery}
         onChange={onSearchChange}
-        placeholder="Search by bib or name..."
+        placeholder={
+          hasRange
+            ? 'Search any bib or name...'
+            : 'Search by bib or name...'
+        }
       />
 
       {filtered.length === 0 ? (
         <div className="card bg-base-100 border border-base-300 shadow-xs">
           <div className="card-body items-center text-center py-8 text-base-content/65">
-            <p className="font-medium">No walkers found</p>
-            <p className="text-sm">Try a different bib number or name.</p>
+            <p className="font-medium">No runners found</p>
+            <p className="text-sm">
+              {trimmedQuery
+                ? 'Try a different bib number or name.'
+                : 'No runners match your selected bib range.'}
+            </p>
           </div>
         </div>
       ) : (
@@ -80,8 +115,9 @@ export function RunnerList({
           <div className="flex items-center justify-between px-1 text-xs font-medium text-base-content/65">
             <span>
               Showing {startIdx + 1}-{endIdx} of {filtered.length}
+              {!trimmedQuery && hasRange ? ` (range)` : ''}
             </span>
-            <span>Sorted by bib no.</span>
+            <span>Sorted by bib</span>
           </div>
 
           <div className="card bg-base-100 border border-base-300 shadow-xs overflow-hidden">
@@ -92,21 +128,27 @@ export function RunnerList({
                 const elapsed = isFinished
                   ? Math.max(0, runner.finishedAt - startTime)
                   : null
+                const when = isFinished ? formatClockTime(runner.recordedAt) : ''
 
                 return (
                   <li
                     key={runner.id}
-                    className={`min-h-[60px] flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 transition-colors ${isFinished
-                      ? 'bg-secondary/5'
-                      : isDnf
-                        ? 'bg-error/5'
-                        : 'bg-base-100'
-                      }`}
+                    data-bib={runner.bib}
+                    className={`min-h-[60px] flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 transition-colors ${
+                      isFinished
+                        ? 'bg-secondary/5'
+                        : isDnf
+                          ? 'bg-error/5'
+                          : 'bg-base-100'
+                    }`}
                   >
                     {!isIdle && (
                       <label
-                        className={`w-12 h-12 -ml-1.5 flex items-center justify-center shrink-0 rounded-lg ${isStopped ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
-                          }`}
+                        className={`w-12 h-12 -ml-1.5 flex items-center justify-center shrink-0 rounded-lg ${
+                          isStopped
+                            ? 'cursor-not-allowed opacity-60'
+                            : 'cursor-pointer'
+                        }`}
                       >
                         <input
                           type="checkbox"
@@ -123,7 +165,7 @@ export function RunnerList({
                             if (isFinished) {
                               onRequestUndo(runner)
                             } else {
-                              onFinishRunner(runner.id)
+                              onFinishRunner(runner.bib)
                             }
                           }}
                         />
@@ -169,16 +211,32 @@ export function RunnerList({
                             </span>
                           </>
                         )}
+                        {runner.hasPendingWrites && (
+                          <span className="badge badge-info badge-outline badge-xs gap-1">
+                            <HugeiconsIcon
+                              icon={CloudLoadingIcon}
+                              size={11}
+                              strokeWidth={2}
+                            />
+                            Queued
+                          </span>
+                        )}
                       </div>
+                      {isFinished && runner.recordedBy && (
+                        <div className="text-[11px] text-base-content/60 mt-0.5 truncate">
+                          by {runner.recordedBy}
+                          {when ? ` · ${when}` : ''}
+                        </div>
+                      )}
                     </div>
 
-                    {isIdle && (
+                    {isIdle && isOrganizer && (
                       <button
                         type="button"
                         className="btn btn-ghost min-w-12 min-h-12 h-12 w-12 p-0 text-base-content/60 hover:text-error shrink-0"
                         aria-label={`Remove ${runner.name}`}
                         title="Remove runner"
-                        onClick={() => onRemoveRunner(runner.id)}
+                        onClick={() => onRemoveRunner(runner.bib)}
                       >
                         <HugeiconsIcon
                           icon={Delete02Icon}
@@ -192,7 +250,7 @@ export function RunnerList({
                       <button
                         type="button"
                         className="btn btn-secondary min-h-12 h-12 min-w-12 px-3.5 gap-1.5 shrink-0"
-                        onClick={() => onFinishRunner(runner.id)}
+                        onClick={() => onFinishRunner(runner.bib)}
                       >
                         <HugeiconsIcon
                           icon={Flag02Icon}
