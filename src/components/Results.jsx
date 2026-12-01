@@ -145,7 +145,7 @@ export function Results({
             <span>
               Showing {startIdx + 1}-{endIdx} of {filtered.length}
             </span>
-            <span>Ranked fastest first</span>
+            <span>Ranked by Fastest</span>
           </div>
 
           <div className="card bg-base-100 border border-base-300 shadow-xs overflow-hidden">
@@ -209,26 +209,24 @@ export function Results({
                     return (
                       <tr
                         key={runner.id}
-                        className={`h-14 ${
-                          isFirst
+                        className={`h-14 ${isFirst
                             ? 'bg-accent/15'
                             : isDnf
                               ? 'bg-error/5'
                               : ''
-                        }`}
+                          }`}
                       >
                         <td>
                           {isFinished ? (
                             <span
-                              className={`font-display text-lg inline-flex items-center justify-center min-w-8 h-8 px-1.5 rounded-md ${
-                                isFirst
+                              className={`font-display text-lg inline-flex items-center justify-center min-w-8 h-8 px-1.5 rounded-md ${isFirst
                                   ? 'bg-accent text-accent-content'
                                   : runner.rank === 2
                                     ? 'bg-base-300 text-base-content'
                                     : runner.rank === 3
                                       ? 'bg-primary/15 text-primary'
                                       : 'text-base-content/80'
-                              }`}
+                                }`}
                             >
                               {runner.rank}
                             </span>

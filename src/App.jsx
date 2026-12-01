@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Flag02Icon, TrophyIcon } from '@hugeicons/core-free-icons'
+import { WorkoutRunIcon, TrophyIcon } from '@hugeicons/core-free-icons'
 import { ConfirmModal } from './components/ConfirmModal'
 import { RaceStartCard, StickyRaceHeader } from './components/RaceClock'
 import { Results } from './components/Results'
@@ -102,9 +102,8 @@ export default function App() {
       />
 
       <div
-        className={`mx-auto max-w-xl px-3.5 sm:px-4 pt-4 flex flex-col gap-4 ${
-          hasPagination ? 'pb-28 sm:pb-10' : 'pb-10'
-        }`}
+        className={`mx-auto max-w-xl px-3.5 sm:px-4 pt-4 flex flex-col gap-4 ${hasPagination ? 'pb-28 sm:pb-10' : 'pb-10'
+          }`}
       >
         <RaceStartCard
           raceState={raceState}
@@ -122,25 +121,23 @@ export default function App() {
           <button
             type="button"
             role="tab"
-            className={`tab gap-2 font-semibold h-11 ${
-              activeTab === 'runners'
-                ? 'tab-active bg-base-100 text-primary'
-                : ''
-            }`}
+            className={`tab gap-2 font-semibold h-11 ${activeTab === 'runners'
+              ? 'tab-active bg-base-100 text-primary'
+              : ''
+              }`}
             onClick={() => setActiveTab('runners')}
           >
-            <HugeiconsIcon icon={Flag02Icon} size={18} strokeWidth={1.8} />
-            Runners
+            <HugeiconsIcon icon={WorkoutRunIcon} size={18} strokeWidth={1.8} />
+            Walkers
             <span className="badge badge-sm badge-ghost">{runners.length}</span>
           </button>
           <button
             type="button"
             role="tab"
-            className={`tab gap-2 font-semibold h-11 ${
-              activeTab === 'results'
-                ? 'tab-active bg-base-100 text-primary'
-                : ''
-            }`}
+            className={`tab gap-2 font-semibold h-11 ${activeTab === 'results'
+              ? 'tab-active bg-base-100 text-primary'
+              : ''
+              }`}
             onClick={() => setActiveTab('results')}
           >
             <HugeiconsIcon icon={TrophyIcon} size={18} strokeWidth={1.8} />

@@ -81,7 +81,7 @@ export function RunnerList({
             <span>
               Showing {startIdx + 1}-{endIdx} of {filtered.length}
             </span>
-            <span>Sorted by bib</span>
+            <span>Sorted by bib no.</span>
           </div>
 
           <div className="card bg-base-100 border border-base-300 shadow-xs overflow-hidden">
@@ -96,19 +96,17 @@ export function RunnerList({
                 return (
                   <li
                     key={runner.id}
-                    className={`min-h-[60px] flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 transition-colors ${
-                      isFinished
+                    className={`min-h-[60px] flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 transition-colors ${isFinished
                         ? 'bg-secondary/5'
                         : isDnf
                           ? 'bg-error/5'
                           : 'bg-base-100'
-                    }`}
+                      }`}
                   >
                     {!isIdle && (
                       <label
-                        className={`w-12 h-12 -ml-1.5 flex items-center justify-center shrink-0 rounded-lg ${
-                          isStopped ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
-                        }`}
+                        className={`w-12 h-12 -ml-1.5 flex items-center justify-center shrink-0 rounded-lg ${isStopped ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
+                          }`}
                       >
                         <input
                           type="checkbox"

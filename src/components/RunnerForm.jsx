@@ -68,7 +68,7 @@ export function RunnerForm({ isLocked, onAddRunner }) {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-2.5">
             <label className="w-full sm:w-28 flex flex-col gap-1">
               <span className="text-xs font-semibold text-base-content/75">
-                Bib #
+                Bib No.
               </span>
               <input
                 ref={bibInputRef}
@@ -87,7 +87,7 @@ export function RunnerForm({ isLocked, onAddRunner }) {
 
             <label className="w-full sm:flex-1 flex flex-col gap-1">
               <span className="text-xs font-semibold text-base-content/75">
-                Runner name
+                Name
               </span>
               <input
                 ref={nameInputRef}

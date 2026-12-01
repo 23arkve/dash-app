@@ -54,24 +54,6 @@
 }
 
 @font-face {
-  font-family: 'Cera Round Pro';
-  src: url('/Cera_Round_Regular.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cera Round Pro';
-  src:
-    url('/CeraRoundProBold.woff') format('woff'),
-    url('/Cera_Round_Regular.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Craze';
   src: url('/Craze.otf') format('opentype');
   font-weight: 400;
