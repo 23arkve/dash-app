@@ -1,16 +1,32 @@
-# React + Vite
+# Dash
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal, mobile-friendly finish-line race timer built with React, Vite, Tailwind CSS, daisyUI, and Hugeicons.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Runner registration** with bib number + name validation (required fields, unique numeric bibs) and removal before start. Registration automatically locks once the race starts.
+- **Shared race start & live clock** (`MM:SS.s`, or `HH:MM:SS.s` past an hour) updated every 100ms using an absolute start timestamp.
+- **Bib-sorted runner list** with large finish-line tap targets (checkbox + Finish button) and confirmation modal for undoing an accidental finish.
+- **Live ranked results** (1st to last, formatted to `0.01s`) with unfinished runners shown as Racing at the bottom, plus Copy and Export CSV actions.
+- **Persistence & controls**: state is saved in `localStorage` under `dash:state` using absolute timestamps so mid-race reloads keep the exact clock and finish times. Includes confirmed **Reset Race** and **Clear All** actions.
 
-## React Compiler
+## Running Locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+*(Or with pnpm: `pnpm install` and `pnpm dev`.)*
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+To lint and build for production:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Font Setup
+
+- **Display font (`Craze`)**: Loaded from `public/Craze.otf` for the app title, live race clock, bib numbers, and rank numbers.
+- **Body font (`Cera Round Pro`)**: Cera Round Pro is a commercial font. `@font-face` rules in `src/index.css` use `font-display: swap` and point to `public/CeraRoundProRegular.woff` / `public/CeraRoundProBold.woff` as well as optional `public/fonts/CeraRoundPro-Regular.woff2`, `CeraRoundPro-Medium.woff2`, and `CeraRoundPro-Bold.woff2`. If those files are not present, the app falls back cleanly to **Nunito** (loaded via Google Fonts), `Quicksand`, and system sans-serif.
