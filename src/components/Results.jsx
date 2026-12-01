@@ -135,7 +135,7 @@ export function Results({
       {filtered.length === 0 ? (
         <div className="card bg-base-100 border border-base-300 shadow-xs">
           <div className="card-body items-center text-center py-8 text-base-content/65">
-            <p className="font-medium">No runners found</p>
+            <p className="font-medium">No walkers found</p>
             <p className="text-sm">Try a different bib number or name.</p>
           </div>
         </div>
@@ -210,22 +210,22 @@ export function Results({
                       <tr
                         key={runner.id}
                         className={`h-14 ${isFirst
-                            ? 'bg-accent/15'
-                            : isDnf
-                              ? 'bg-error/5'
-                              : ''
+                          ? 'bg-accent/15'
+                          : isDnf
+                            ? 'bg-error/5'
+                            : ''
                           }`}
                       >
                         <td>
                           {isFinished ? (
                             <span
                               className={`font-display text-lg inline-flex items-center justify-center min-w-8 h-8 px-1.5 rounded-md ${isFirst
-                                  ? 'bg-accent text-accent-content'
-                                  : runner.rank === 2
-                                    ? 'bg-base-300 text-base-content'
-                                    : runner.rank === 3
-                                      ? 'bg-primary/15 text-primary'
-                                      : 'text-base-content/80'
+                                ? 'bg-accent text-accent-content'
+                                : runner.rank === 2
+                                  ? 'bg-base-300 text-base-content'
+                                  : runner.rank === 3
+                                    ? 'bg-primary/15 text-primary'
+                                    : 'text-base-content/80'
                                 }`}
                             >
                               {runner.rank}

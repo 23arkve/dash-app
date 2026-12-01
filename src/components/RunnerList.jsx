@@ -44,7 +44,7 @@ export function RunnerList({
         <div className="card-body items-center text-center py-10 text-base-content/60">
           <HugeiconsIcon icon={Flag02Icon} size={28} strokeWidth={1.6} />
           <p className="font-medium text-base-content/80">
-            No runners registered yet
+            No walkers registered yet
           </p>
           <p className="text-sm">
             Enter a bib number and name above to build your start list.
@@ -71,7 +71,7 @@ export function RunnerList({
       {filtered.length === 0 ? (
         <div className="card bg-base-100 border border-base-300 shadow-xs">
           <div className="card-body items-center text-center py-8 text-base-content/65">
-            <p className="font-medium">No runners found</p>
+            <p className="font-medium">No walkers found</p>
             <p className="text-sm">Try a different bib number or name.</p>
           </div>
         </div>
@@ -97,10 +97,10 @@ export function RunnerList({
                   <li
                     key={runner.id}
                     className={`min-h-[60px] flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 transition-colors ${isFinished
-                        ? 'bg-secondary/5'
-                        : isDnf
-                          ? 'bg-error/5'
-                          : 'bg-base-100'
+                      ? 'bg-secondary/5'
+                      : isDnf
+                        ? 'bg-error/5'
+                        : 'bg-base-100'
                       }`}
                   >
                     {!isIdle && (
