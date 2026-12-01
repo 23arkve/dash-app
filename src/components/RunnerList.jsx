@@ -3,7 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import {
   CloudLoadingIcon,
   Delete02Icon,
-  Flag02Icon,
+  WorkoutRunIcon,
   Tick02Icon,
   Undo02Icon,
 } from '@hugeicons/core-free-icons'
@@ -61,14 +61,14 @@ export function RunnerList({
     return (
       <div className="card bg-base-100 border border-base-300 shadow-xs">
         <div className="card-body items-center text-center py-10 text-base-content/60">
-          <HugeiconsIcon icon={Flag02Icon} size={28} strokeWidth={1.6} />
+          <HugeiconsIcon icon={WorkoutRunIcon} size={28} strokeWidth={1.6} />
           <p className="font-medium text-base-content/80">
-            No runners registered yet
+            No walkers registered yet
           </p>
           <p className="text-sm">
             {isOrganizer
               ? 'Enter a bib number and name above to build your start list.'
-              : 'Runners will appear here live as the organizer registers them.'}
+              : 'Walkers will appear here live as the organizer registers them.'}
           </p>
         </div>
       </div>
@@ -102,11 +102,11 @@ export function RunnerList({
       {filtered.length === 0 ? (
         <div className="card bg-base-100 border border-base-300 shadow-xs">
           <div className="card-body items-center text-center py-8 text-base-content/65">
-            <p className="font-medium">No runners found</p>
+            <p className="font-medium">No walkers found</p>
             <p className="text-sm">
               {trimmedQuery
                 ? 'Try a different bib number or name.'
-                : 'No runners match your selected bib range.'}
+                : 'No walkers match your selected bib range.'}
             </p>
           </div>
         </div>
@@ -134,21 +134,19 @@ export function RunnerList({
                   <li
                     key={runner.id}
                     data-bib={runner.bib}
-                    className={`min-h-[60px] flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 transition-colors ${
-                      isFinished
+                    className={`min-h-[60px] flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 transition-colors ${isFinished
                         ? 'bg-secondary/5'
                         : isDnf
                           ? 'bg-error/5'
                           : 'bg-base-100'
-                    }`}
+                      }`}
                   >
                     {!isIdle && (
                       <label
-                        className={`w-12 h-12 -ml-1.5 flex items-center justify-center shrink-0 rounded-lg ${
-                          isStopped
+                        className={`w-12 h-12 -ml-1.5 flex items-center justify-center shrink-0 rounded-lg ${isStopped
                             ? 'cursor-not-allowed opacity-60'
                             : 'cursor-pointer'
-                        }`}
+                          }`}
                       >
                         <input
                           type="checkbox"
@@ -235,7 +233,7 @@ export function RunnerList({
                         type="button"
                         className="btn btn-ghost min-w-12 min-h-12 h-12 w-12 p-0 text-base-content/60 hover:text-error shrink-0"
                         aria-label={`Remove ${runner.name}`}
-                        title="Remove runner"
+                        title="Remove walker"
                         onClick={() => onRemoveRunner(runner.bib)}
                       >
                         <HugeiconsIcon
@@ -253,7 +251,7 @@ export function RunnerList({
                         onClick={() => onFinishRunner(runner.bib)}
                       >
                         <HugeiconsIcon
-                          icon={Flag02Icon}
+                          icon={WorkoutRunIcon}
                           size={18}
                           strokeWidth={2}
                         />

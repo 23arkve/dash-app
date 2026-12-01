@@ -84,7 +84,7 @@ export function RaceLobby({
             Dash
           </h1>
           <p className="text-sm text-base-content/70">
-            Real-time finish-line timing across phones
+            Pang time sa Fun Walk hahahahah
           </p>
         </div>
 
@@ -105,9 +105,8 @@ export function RaceLobby({
           <button
             type="button"
             role="tab"
-            className={`tab font-semibold h-11 gap-1.5 ${
-              mode === 'join' ? 'tab-active bg-base-100 text-primary' : ''
-            }`}
+            className={`tab font-semibold h-11 gap-1.5 ${mode === 'join' ? 'tab-active bg-base-100 text-primary' : ''
+              }`}
             onClick={() => {
               setMode('join')
               setError('')
@@ -119,9 +118,8 @@ export function RaceLobby({
           <button
             type="button"
             role="tab"
-            className={`tab font-semibold h-11 gap-1.5 ${
-              mode === 'create' ? 'tab-active bg-base-100 text-primary' : ''
-            }`}
+            className={`tab font-semibold h-11 gap-1.5 ${mode === 'create' ? 'tab-active bg-base-100 text-primary' : ''
+              }`}
             onClick={() => {
               setMode('create')
               setError('')
@@ -165,7 +163,7 @@ export function RaceLobby({
                   type="text"
                   autoCapitalize="words"
                   autoComplete="name"
-                  placeholder={joinAsOrganizer ? 'Organizer (optional)' : 'e.g. Marco'}
+                  placeholder={joinAsOrganizer ? 'Organizer (optional)' : 'e.g. Bea'}
                   className="input input-bordered w-full h-12 text-base"
                   value={joinName}
                   onChange={(e) => {
@@ -235,7 +233,7 @@ export function RaceLobby({
                   type="text"
                   autoCapitalize="words"
                   autoComplete="off"
-                  placeholder="e.g. UP Oval 5K"
+                  placeholder="e.g. UP Fun Walk"
                   className="input input-bordered w-full h-12 text-base"
                   value={raceName}
                   onChange={(e) => {

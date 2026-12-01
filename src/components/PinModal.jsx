@@ -56,7 +56,7 @@ export function PinModal({ open, onUnlock, onCancel }) {
         </div>
 
         <p className="text-sm text-base-content/75">
-          Enter the organizer PIN to register runners, start, stop, or reset this
+          Enter the organizer PIN to register walkers, start, stop, or reset this
           race.
         </p>
 

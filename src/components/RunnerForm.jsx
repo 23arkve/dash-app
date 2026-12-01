@@ -62,7 +62,7 @@ export function RunnerForm({ isLocked, onAddRunner }) {
       >
         <div className="card-body gap-3 p-3.5 sm:p-5">
           <h2 className="text-xs font-bold uppercase tracking-wider text-base-content/70">
-            Register Runner
+            Register Walker
           </h2>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-2.5">
@@ -95,7 +95,7 @@ export function RunnerForm({ isLocked, onAddRunner }) {
                 autoCapitalize="words"
                 autoComplete="off"
                 enterKeyHint="done"
-                placeholder="e.g. Ana Cruz"
+                placeholder="e.g. Jennifer Inovero"
                 className="input input-bordered w-full h-12 text-base"
                 value={name}
                 onChange={(e) => {

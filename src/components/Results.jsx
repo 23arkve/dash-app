@@ -113,7 +113,7 @@ export function Results({
           <HugeiconsIcon icon={TrophyIcon} size={28} strokeWidth={1.6} />
           <p className="font-medium text-base-content/80">No results yet</p>
           <p className="text-sm">
-            Register runners and start the race to see live rankings here.
+            Register walkers and start the race to see live rankings here.
           </p>
         </div>
       </div>
@@ -137,7 +137,7 @@ export function Results({
       {filtered.length === 0 ? (
         <div className="card bg-base-100 border border-base-300 shadow-xs">
           <div className="card-body items-center text-center py-8 text-base-content/65">
-            <p className="font-medium">No runners found</p>
+            <p className="font-medium">No walkers found</p>
             <p className="text-sm">Try a different bib number or name.</p>
           </div>
         </div>
@@ -198,7 +198,7 @@ export function Results({
                   <tr className="text-xs uppercase text-base-content/60">
                     <th className="w-16">Rank</th>
                     <th className="w-20">Bib</th>
-                    <th>Runner</th>
+                    <th>Walker</th>
                     <th className="text-right">Time</th>
                   </tr>
                 </thead>

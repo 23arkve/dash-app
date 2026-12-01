@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   AlertCircleIcon,
-  Flag02Icon,
+  WorkoutRunIcon,
   TrophyIcon,
 } from '@hugeicons/core-free-icons'
 import { ConfirmModal } from './components/ConfirmModal'
@@ -217,22 +217,20 @@ export default function App() {
       />
 
       <div
-        className={`mx-auto max-w-xl px-3.5 sm:px-4 pt-3.5 flex flex-col gap-4 ${
-          hasPagination ? 'pb-28 sm:pb-10' : 'pb-10'
-        }`}
+        className={`mx-auto max-w-xl px-3.5 sm:px-4 pt-3.5 flex flex-col gap-4 ${hasPagination ? 'pb-28 sm:pb-10' : 'pb-10'
+          }`}
       >
         {notice && (
           <div
             role="status"
-            className={`alert py-2.5 px-3.5 text-sm ${
-              notice.variant === 'warning'
+            className={`alert py-2.5 px-3.5 text-sm ${notice.variant === 'warning'
                 ? 'alert-warning'
                 : notice.variant === 'error'
                   ? 'alert-error'
                   : notice.variant === 'success'
                     ? 'alert-success'
                     : 'alert-info'
-            }`}
+              }`}
           >
             <HugeiconsIcon
               icon={AlertCircleIcon}
@@ -257,9 +255,6 @@ export default function App() {
           isOrganizer={isOrganizer}
           recorderName={session.recorderName}
           runnerCount={runners.length}
-          finishedCount={finishedCount}
-          racingCount={racingCount}
-          dnfCount={dnfCount}
           onStartRace={startRace}
           onRequestReset={() => setConfirmState({ type: 'reset' })}
           onRequestClear={() => setConfirmState({ type: 'clear' })}
@@ -273,25 +268,23 @@ export default function App() {
           <button
             type="button"
             role="tab"
-            className={`tab gap-2 font-semibold h-11 ${
-              activeTab === 'runners'
+            className={`tab gap-2 font-semibold h-11 ${activeTab === 'runners'
                 ? 'tab-active bg-base-100 text-primary'
                 : ''
-            }`}
+              }`}
             onClick={() => setActiveTab('runners')}
           >
-            <HugeiconsIcon icon={Flag02Icon} size={18} strokeWidth={1.8} />
-            Runners
+            <HugeiconsIcon icon={WorkoutRunIcon} size={18} strokeWidth={1.8} />
+            Walkers
             <span className="badge badge-sm badge-ghost">{runners.length}</span>
           </button>
           <button
             type="button"
             role="tab"
-            className={`tab gap-2 font-semibold h-11 ${
-              activeTab === 'results'
+            className={`tab gap-2 font-semibold h-11 ${activeTab === 'results'
                 ? 'tab-active bg-base-100 text-primary'
                 : ''
-            }`}
+              }`}
             onClick={() => setActiveTab('results')}
           >
             <HugeiconsIcon icon={TrophyIcon} size={18} strokeWidth={1.8} />
@@ -356,22 +349,20 @@ export default function App() {
         }
         message={
           confirmState?.type === 'stop'
-            ? "Stop the race? Runners who haven't finished will be marked DNF."
+            ? "Stop the race? Walkers who haven't finished will be marked DNF."
             : confirmState?.type === 'undo'
-              ? `Mark #${confirmState.runner.bib} ${confirmState.runner.name} as still racing and clear their finish time?${
-                  confirmState.runner.recordedBy
-                    ? ` (Recorded by ${confirmState.runner.recordedBy}${
-                        confirmState.runner.recordedAt
-                          ? ` at ${formatClockTime(confirmState.runner.recordedAt)}`
-                          : ''
-                      })`
-                    : ''
-                }`
+              ? `Mark #${confirmState.runner.bib} ${confirmState.runner.name} as still racing and clear their finish time?${confirmState.runner.recordedBy
+                ? ` (Recorded by ${confirmState.runner.recordedBy}${confirmState.runner.recordedAt
+                  ? ` at ${formatClockTime(confirmState.runner.recordedAt)}`
+                  : ''
+                })`
+                : ''
+              }`
               : confirmState?.type === 'reset'
-                ? 'This will clear the race clock and all recorded finish times for everyone. Registered runners will be kept.'
+                ? 'This will clear the race clock and all recorded finish times for everyone. Registered walkers will be kept.'
                 : confirmState?.type === 'leave'
                   ? `Leave race ${session.code}? You can rejoin anytime using the race code.`
-                  : 'This will remove all registered runners and clear the race clock for everyone. This cannot be undone.'
+                  : 'This will remove all registered walkers and clear the race clock for everyone. This cannot be undone.'
         }
         confirmLabel={
           confirmState?.type === 'stop'

@@ -401,7 +401,7 @@ export function useRaceSync() {
   // Organizer-only actions
   function addRunner(rawBib, rawName) {
     if (!db || !session || !isOrganizer) {
-      return { ok: false, error: 'Only the organizer can register runners.' }
+      return { ok: false, error: 'Only the organizer can register walkers.' }
     }
     if (startTime !== null) {
       return { ok: false, error: 'Registration is locked once the race starts.' }
@@ -411,7 +411,7 @@ export function useRaceSync() {
     const trimmedName = String(rawName).trim()
 
     if (!trimmedBib && !trimmedName) {
-      return { ok: false, error: 'Bib number and runner name are required.' }
+      return { ok: false, error: 'Bib number and walker name are required.' }
     }
     if (!trimmedBib) {
       return { ok: false, error: 'Bib number is required.' }
@@ -420,7 +420,7 @@ export function useRaceSync() {
       return { ok: false, error: 'Bib number must be a positive whole number.' }
     }
     if (!trimmedName) {
-      return { ok: false, error: 'Runner name is required.' }
+      return { ok: false, error: 'Walker name is required.' }
     }
 
     const bib = Number(trimmedBib)
@@ -536,7 +536,7 @@ export function useRaceSync() {
         }
       }
     } catch (err) {
-      showNotice(err?.message || 'Failed to clear runners.', 'error')
+      showNotice(err?.message || 'Failed to clear walkers.', 'error')
     } finally {
       setInFlightWrites((n) => Math.max(0, n - 1))
     }

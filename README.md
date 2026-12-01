@@ -6,10 +6,10 @@ A minimal, mobile-first finish-line race timer with real-time multi-device sync,
 
 - **Real-time multi-phone sync (Firebase Firestore)**: organizers create a shared race with a short 6-character code and simple PIN; recorders join with the race code and their name (no accounts required).
 - **Offline persistence & queued writes**: Firestore IndexedDB persistence keeps the app working when finish-line cell signal drops, shows a live **Online / Syncing / Offline** badge, queues finish taps offline, and merges automatically on reconnect.
-- **Per-bib document model & first-write-wins**: each runner is stored at `races/{code}/runners/{bib}` so recorders marking different bibs never overwrite each other. Simultaneous finishes on the same bib use a Firestore transaction (first write wins) and display who recorded it and when.
+- **Per-bib document model & first-write-wins**: each walker is stored at `races/{code}/runners/{bib}` so recorders marking different bibs never overwrite each other. Simultaneous finishes on the same bib use a Firestore transaction (first write wins) and display who recorded it and when.
 - **Server-time offset**: calibrates each device against Firestore server timestamps so finish times stay consistent across phones with drifting clocks.
-- **Roles & My bib range**: organizers (PIN-protected) register runners, start, stop, and reset races; recorders mark/undo finishes and can filter by **My bib range** (e.g. `1-30`) while still searching any bib.
-- **Stop Race, DNF & Mobile Pagination**: sticky clock header with **Stop Race** (freezes clock, marks unfinished runners **DNF**, disables edits), 25-per-page pagination with a mobile sticky bottom bar and native `<select>` page jump, live ranked results (with Copy & Export CSV).
+- **Roles & My bib range**: organizers (PIN-protected) register walkers, start, stop, and reset races; recorders mark/undo finishes and can filter by **My bib range** (e.g. `1-30`) while still searching any bib.
+- **Stop Race, DNF & Mobile Pagination**: sticky clock header with **Stop Race** (freezes clock, marks unfinished walkers **DNF**, disables edits), 25-per-page pagination with a mobile sticky bottom bar and native `<select>` page jump, live ranked results (with Copy & Export CSV).
 
 ## Firebase Setup
 

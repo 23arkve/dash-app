@@ -68,11 +68,11 @@ export function StickyRaceHeader({
   }
 
   return (
-    <header className="sticky top-0 z-30 bg-base-100/95 backdrop-blur border-b border-base-300 shadow-xs">
+    <header className="sticky top-0 z-30 bg-primary text-secondary-content border-b border-secondary-content/15 shadow-sm">
       <div className="mx-auto max-w-xl px-3.5 sm:px-4 py-2.5 flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-primary text-accent flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-white/15 border border-white/20 text-accent flex items-center justify-center shrink-0">
               <HugeiconsIcon
                 icon={WorkoutRunIcon}
                 size={20}
@@ -80,7 +80,7 @@ export function StickyRaceHeader({
                 aria-hidden="true"
               />
             </div>
-            <h1 className="font-display text-2xl tracking-wider text-primary leading-none shrink-0">
+            <h1 className="font-display text-2xl tracking-wider text-secondary-content leading-none shrink-0">
               Dash
             </h1>
             {raceCode && (
@@ -88,7 +88,7 @@ export function StickyRaceHeader({
                 type="button"
                 onClick={handleCopyCode}
                 title="Copy race code & join link"
-                className="badge badge-outline border-primary/30 bg-primary/5 text-primary gap-1 py-2.5 px-2 font-display text-xs tracking-widest cursor-pointer hover:bg-primary/10 shrink-0"
+                className="badge border-white/25 bg-white/12 text-secondary-content gap-1 py-2.5 px-2 font-display text-xs tracking-widest cursor-pointer hover:bg-white/20 shrink-0"
               >
                 <span>{copiedCode ? 'COPIED' : raceCode}</span>
                 <HugeiconsIcon
@@ -103,7 +103,7 @@ export function StickyRaceHeader({
           <div className="flex items-center gap-1.5 shrink-0">
             {!isOnline ? (
               <span
-                className="badge badge-warning badge-sm gap-1 font-medium"
+                className="badge badge-accent badge-sm gap-1 font-medium border-0"
                 data-sync-status="offline"
               >
                 <HugeiconsIcon icon={WifiOff01Icon} size={13} strokeWidth={2} />
@@ -111,7 +111,7 @@ export function StickyRaceHeader({
               </span>
             ) : isSyncing ? (
               <span
-                className="badge badge-info badge-sm gap-1 font-medium"
+                className="badge badge-info badge-sm gap-1 font-medium border-0"
                 data-sync-status="syncing"
               >
                 <HugeiconsIcon
@@ -124,7 +124,7 @@ export function StickyRaceHeader({
               </span>
             ) : (
               <span
-                className="badge badge-secondary badge-outline badge-sm gap-1 font-medium"
+                className="badge border-white/25 bg-white/12 text-secondary-content badge-sm gap-1 font-medium"
                 data-sync-status="online"
               >
                 <HugeiconsIcon
@@ -138,7 +138,7 @@ export function StickyRaceHeader({
 
             <button
               type="button"
-              className="btn btn-ghost btn-xs btn-square text-base-content/70"
+              className="btn btn-ghost btn-xs btn-square text-secondary-content/80 hover:bg-white/15 hover:text-secondary-content"
               aria-label="Leave race"
               title="Leave race"
               onClick={onRequestLeave}
@@ -148,10 +148,10 @@ export function StickyRaceHeader({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-1.5 border-t border-base-200">
+        <div className="flex items-center justify-between gap-3 pt-1.5 border-t border-white/15">
           <div className="flex flex-col min-w-0">
             <div
-              className="font-display tabular-nums text-3xl sm:text-4xl tracking-wider text-primary leading-none select-none"
+              className="font-display tabular-nums text-3xl sm:text-4xl tracking-wider text-accent leading-none select-none"
               aria-live="off"
               aria-label="Race clock"
             >
@@ -159,24 +159,24 @@ export function StickyRaceHeader({
             </div>
             <div className="mt-1.5 flex items-center gap-1.5">
               {raceState === 'idle' && (
-                <span className="badge badge-ghost badge-sm font-medium">
+                <span className="badge bg-white/15 text-secondary-content border-0 badge-sm font-medium">
                   Ready to Start
                 </span>
               )}
               {isRunning && !allFinished && (
-                <span className="badge badge-primary badge-sm gap-1.5 font-medium">
+                <span className="badge bg-white/15 text-secondary-content border-0 badge-sm gap-1.5 font-medium">
                   <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
                   Race Live
                 </span>
               )}
               {allFinished && (
-                <span className="badge badge-secondary badge-sm gap-1 font-medium">
+                <span className="badge badge-accent border-0 badge-sm gap-1 font-medium">
                   <HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={2.2} />
                   All Finished
                 </span>
               )}
               {isStopped && (
-                <span className="badge badge-error badge-sm font-medium">
+                <span className="badge badge-error border-0 badge-sm font-medium">
                   Race stopped
                 </span>
               )}
@@ -195,14 +195,14 @@ export function StickyRaceHeader({
           )}
 
           {isStopped && (
-            <div className="text-right text-xs font-medium text-base-content/70 shrink-0">
+            <div className="text-right text-xs font-medium text-secondary-content/85 shrink-0">
               <div>
-                <span className="font-bold text-secondary">{finishedCount}</span>{' '}
+                <span className="font-bold text-accent">{finishedCount}</span>{' '}
                 finished
               </div>
               {dnfCount > 0 && (
                 <div>
-                  <span className="font-bold text-error">{dnfCount}</span> DNF
+                  <span className="font-bold text-red-200">{dnfCount}</span> DNF
                 </div>
               )}
             </div>
@@ -219,16 +219,12 @@ export function RaceStartCard({
   isOrganizer,
   recorderName,
   runnerCount,
-  finishedCount,
-  racingCount,
-  dnfCount,
   onStartRace,
   onRequestReset,
   onRequestClear,
   onRequestUnlock,
 }) {
   const isIdle = raceState === 'idle'
-  const isStopped = raceState === 'stopped'
 
   return (
     <section className="flex flex-col gap-3">
@@ -238,9 +234,8 @@ export function RaceStartCard({
             {raceName || 'Dash Race'}
           </span>
           <span
-            className={`badge badge-sm gap-1 font-medium shrink-0 ${
-              isOrganizer ? 'badge-primary badge-outline' : 'badge-ghost'
-            }`}
+            className={`badge badge-sm gap-1 font-medium shrink-0 ${isOrganizer ? 'badge-primary badge-outline' : 'badge-ghost'
+              }`}
           >
             <HugeiconsIcon icon={UserIcon} size={12} strokeWidth={2} />
             {isOrganizer ? `Organizer (${recorderName})` : recorderName}
@@ -295,7 +290,7 @@ export function RaceStartCard({
           </button>
           {runnerCount === 0 && (
             <p className="text-xs text-base-content/60">
-              Register at least one runner below to start the race.
+              Register at least one walker below to start the race.
             </p>
           )}
         </div>
@@ -306,31 +301,6 @@ export function RaceStartCard({
           Waiting for the organizer to start the race...
         </div>
       )}
-
-      <div className="stats bg-base-100 border border-base-300 shadow-xs w-full">
-        <div className="stat py-2.5 px-3 text-center">
-          <div className="stat-title text-xs font-medium">Runners</div>
-          <div className="stat-value text-xl font-bold">{runnerCount}</div>
-        </div>
-        <div className="stat py-2.5 px-3 text-center">
-          <div className="stat-title text-xs font-medium">Finished</div>
-          <div className="stat-value text-xl font-bold text-secondary">
-            {finishedCount}
-          </div>
-        </div>
-        <div className="stat py-2.5 px-3 text-center">
-          <div className="stat-title text-xs font-medium">
-            {isStopped ? 'DNF' : 'Racing'}
-          </div>
-          <div
-            className={`stat-value text-xl font-bold ${
-              isStopped ? 'text-error' : 'text-primary'
-            }`}
-          >
-            {isStopped ? dnfCount : racingCount}
-          </div>
-        </div>
-      </div>
     </section>
   )
 }

@@ -19,7 +19,7 @@ export function SearchBox({
         type="search"
         inputMode="search"
         autoComplete="off"
-        aria-label="Search runners by bib or name"
+        aria-label="Search walkers by bib or name"
         placeholder={placeholder}
         className="grow min-w-0 text-base"
         value={value}
